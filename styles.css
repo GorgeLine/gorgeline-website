@@ -356,3 +356,10 @@ footer a { color: var(--gold-light); text-decoration: none; }
 @media (max-width: 760px) {
   .contact-actions-panel .button { grid-column: 1 / -1; }
 }
+
+/* Email-only project inquiry form */
+.honeypot-field { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.quote-form button { border: 0; cursor: pointer; justify-content: center; }
+.quote-form textarea { resize: vertical; min-height: 150px; }
+.thank-you-hero { min-height: 650px; }
+.thank-you-nav { margin-left: auto; }
