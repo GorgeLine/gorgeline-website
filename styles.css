@@ -363,3 +363,9 @@ footer a { color: var(--gold-light); text-decoration: none; }
 .quote-form textarea { resize: vertical; min-height: 150px; }
 .thank-you-hero { min-height: 650px; }
 .thank-you-nav { margin-left: auto; }
+
+/* Professional V1 home-page additions */
+.why-section { border-top: 1px solid var(--line); }
+.home-service-area { border-top: 1px solid var(--line); }
+.faq-section { border-top: 1px solid var(--line); }
+.faq-section .policy-grid article { min-height: 190px; }
