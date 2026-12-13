@@ -17,32 +17,25 @@ document.querySelectorAll('#year').forEach((year) => {
   year.textContent = new Date().getFullYear();
 });
 
-// Portfolio category filters
-const filterButtons = document.querySelectorAll('.filter-button');
-const portfolioCards = document.querySelectorAll('.portfolio-card');
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
-    portfolioCards.forEach((card) => {
-      const show = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('hidden', !show);
-    });
-  });
+function closeMenu() {
+  nav?.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    closeMenu();
+    menuButton?.focus();
+  }
 });
-
-// Simple image lightbox for portfolio photos
-const lightbox = document.getElementById('lightbox');
-const lightboxImage = lightbox?.querySelector('img');
-document.querySelectorAll('.media-open').forEach((button) => {
-  button.addEventListener('click', () => {
-    if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = button.dataset.full || button.querySelector('img')?.src || '';
-    lightbox.showModal();
-  });
+document.addEventListener('click', event => {
+  if (!event.target.closest('.site-header')) closeMenu();
 });
-lightbox?.querySelector('.lightbox-close')?.addEventListener('click', () => lightbox.close());
-lightbox?.addEventListener('click', (event) => {
-  if (event.target === lightbox) lightbox.close();
+document.querySelector('.site-header')?.addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
 });
+const project = new URLSearchParams(location.search).get('project');
+const type = document.querySelector('select[name="Project type"]');
+if (type && !type.value) {
+  if (project === 'construction') type.value = 'Job site or project';
+  if (project === 'event') type.value = 'Event or venue';
+}
